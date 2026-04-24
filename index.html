@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test CFS - Completo (6 temas)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:#f4f4f7; margin:0; padding:30px; color:#222; }
+  .container { max-width: 1000px; margin:0 auto; }
+  h1 { color:#222; border-bottom:4px solid #333; padding-bottom:10px; text-align:center; }
+  .indice { background:#fff; padding:20px 30px; border-radius:10px; margin-bottom:25px; box-shadow:0 2px 10px rgba(0,0,0,0.06); }
+  .indice a { display:inline-block; margin:4px 6px; padding:6px 14px; border-radius:20px; color:#fff; text-decoration:none; font-weight:600; font-size:0.9em; }
+  .bloque { background:#fff; padding:30px 35px; border-radius:12px; margin-bottom:30px; box-shadow:0 4px 15px rgba(0,0,0,0.08); border-top:8px solid; }
+  .b1 { border-color:#c0392b; } .b1 h2, .b1 .pregunta { border-color:#c0392b; } .b1 .letra, .b1 h2 { color:#c0392b; }
+  .b2 { border-color:#2980b9; } .b2 h2, .b2 .pregunta { border-color:#2980b9; } .b2 .letra, .b2 h2 { color:#2980b9; }
+  .b3 { border-color:#27ae60; } .b3 h2, .b3 .pregunta { border-color:#27ae60; } .b3 .letra, .b3 h2 { color:#27ae60; }
+  .b4 { border-color:#e67e22; } .b4 h2, .b4 .pregunta { border-color:#e67e22; } .b4 .letra, .b4 h2 { color:#e67e22; }
+  .b5 { border-color:#8e44ad; } .b5 h2, .b5 .pregunta { border-color:#8e44ad; } .b5 .letra, .b5 h2 { color:#8e44ad; }
+  .b6 { border-color:#16a085; } .b6 h2, .b6 .pregunta { border-color:#16a085; } .b6 .letra, .b6 h2 { color:#16a085; }
+  .i1 { background:#c0392b; } .i2 { background:#2980b9; } .i3 { background:#27ae60; } .i4 { background:#e67e22; } .i5 { background:#8e44ad; } .i6 { background:#16a085; }
+  h2 { border-bottom:2px solid; padding-bottom:8px; margin-top:0; }
+  .pregunta { background:#fafafa; border-left:5px solid; padding:15px 20px; margin:18px 0; border-radius:6px; }
+  .pregunta p.enunciado { font-weight:600; margin:0 0 10px; }
+  .opciones { margin:0; padding:0; list-style:none; }
+  .opciones li { padding:7px 12px; margin:5px 0; background:#fff; border:1px solid #ddd; border-radius:5px; cursor:pointer; transition:0.15s; }
+  .opciones li:hover { background:#f0f0f0; }
+  .opciones li.selected { background:#fff9c4; border-color:#f9a825; }
+  .opciones li.correcta { background:#d5f5e3; border-color:#27ae60; font-weight:600; }
+  .opciones li.incorrecta { background:#fadbd8; border-color:#c0392b; text-decoration:line-through; }
+  .letra { display:inline-block; width:25px; font-weight:700; }
+  .solucion { margin-top:10px; padding:10px 14px; background:#eaf4fc; border-left:4px solid #2980b9; border-radius:5px; font-size:0.9em; display:none; }
+  .solucion.visible { display:block; }
+  button { border:none; border-radius:5px; cursor:pointer; font-weight:600; padding:8px 14px; margin:4px; }
+  button.ver { background:#555; color:#fff; font-size:0.85em; }
+  button.corregir { background:#c0392b; color:#fff; padding:10px 20px; }
+  button.reset { background:#7f8c8d; color:#fff; padding:10px 20px; }
+  .controles-bloque { text-align:right; margin-top:15px; padding-top:15px; border-top:1px dashed #ccc; }
+  .resultado-bloque { background:#fdf2e9; border:2px solid #e67e22; padding:12px; border-radius:8px; text-align:center; font-weight:700; margin-top:15px; display:none; }
+  .resultado-bloque.visible { display:block; }
+  .controles-global { position:sticky; top:10px; background:#2c3e50; color:#fff; padding:15px; border-radius:10px; text-align:center; z-index:100; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+  .controles-global button { background:#ecf0f1; color:#2c3e50; padding:10px 20px; }
+  .controles-global button:hover { background:#bdc3c7; }
+  .resultado-total { display:none; background:#2c3e50; color:#fff; padding:20px; border-radius:10px; text-align:center; font-size:1.3em; font-weight:700; margin-top:20px; }
+  .resultado-total.visible { display:block; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📘 Test CFS - 6 bloques (básico-medio)</h1>
+
+<div class="indice">
+  <strong>Índice:</strong>
+  <a href="#t1" class="i1">1. ECPN</a>
+  <a href="#t2" class="i2">2. Constitución SA/SL</a>
+  <a href="#t3" class="i3">3. Ampliaciones</a>
+  <a href="#t4" class="i4">4. Reducciones</a>
+  <a href="#t5" class="i5">5. Pasivos Financ.</a>
+  <a href="#t6" class="i6">6. Activos Financ.</a>
+</div>
+
+<div class="controles-global">
+  <button onclick="corregirTodo()">✅ Corregir todo</button>
+  <button onclick="mostrarTodas()">👁 Ver todas las soluciones</button>
+  <button onclick="reiniciar()">🔄 Reiniciar</button>
+  <div class="resultado-total" id="resultadoTotal"></div>
+</div>
+
+<div id="tests"></div>
+
+</div>
+
+<script>
+const bloques = [
+  {
+    id: "t1", clase:"b1", titulo: "TEMA 1 · Estado de Cambios en el Patrimonio Neto",
+    preguntas: [
+      { q:"Las Cuentas Anuales están compuestas por:", op:["Balance, PyG y Memoria.","Balance, PyG, ECPN, EFE y Memoria.","Balance, PyG e Informe de Gestión.","Solo Balance y PyG."], ok:1, exp:"Son 5 documentos que forman una unidad." },
+      { q:"Plazo máximo para formular las CCAA por los administradores:", op:["1 mes","3 meses","6 meses","1 año"], ok:1, exp:"Formulación 3 meses, aprobación 6 meses, depósito 1 mes." },
+      { q:"Patrimonio Neto =", op:["Activo total","Pasivo total","Activo - Pasivo","Capital Social solo"], ok:2, exp:"PN es la parte residual: A-P=PN." },
+      { q:"Si Ingresos > Gastos:", op:["Disminuye el PN","Aumenta el PN (beneficio)","No afecta","Depende"], ok:1, exp:"Beneficio aumenta el PN." },
+      { q:"El ECPN en modelo ordinario tiene:", op:["1 parte","2 partes: EIGR y ETCPN","3 partes","No tiene partes"], ok:1, exp:"Estado de Ingresos/Gastos Reconocidos + Estado Total Cambios en PN." },
+      { q:"Una subvención de capital no reintegrable se registra:", op:["Como ingreso directo en PyG","Como menor coste del activo","Directamente en el PN (cuenta 130)","Como deuda"], ok:2, exp:"Va al PN y se imputa a PyG según amortización." },
+      { q:"La Reserva Legal mínima obligatoria:", op:["5% del Bº hasta 10% CS","10% del Bº hasta 20% CS","20% del Bº siempre","No es obligatoria"], ok:1, exp:"Art. 274 LSC." },
+      { q:"Para repartir dividendos, el PN tras el reparto debe ser:", op:["Inferior al CS","Igual o superior al CS","Exactamente igual al CS","Irrelevante"], ok:1, exp:"PN ≥ CS antes y después del reparto." },
+      { q:"Retención IRPF sobre dividendos a persona física residente:", op:["15%","19%","21%","25%"], ok:1, exp:"Retención 19%." },
+      { q:"Un cambio en la vida útil estimada de un activo se trata:", op:["Retrospectivo (ajustando reservas)","Prospectivo (hacia adelante)","Como error","No se contabiliza"], ok:1, exp:"Cambio de estimación = ajuste prospectivo." },
+      { q:"Un error contable significativo de años anteriores se corrige:", op:["En PyG del ejercicio actual","Retrospectivamente contra reservas","Como ingreso extraordinario","Solo en memoria"], ok:1, exp:"Ajuste retrospectivo contra PN (reservas)." },
+      { q:"Una pérdida del ejercicio se traspasa a:", op:["(112) Reserva Legal","(121) Resultados Negativos Ej. Anteriores","(100) Capital","(130) Subvenciones"], ok:1, exp:"Cuenta 121, minora los Fondos Propios." }
+    ]
+  },
+  {
+    id: "t2", clase:"b2", titulo: "TEMA 2 · Constitución de la SA y SL",
+    preguntas: [
+      { q:"Capital social mínimo en una SA:", op:["3.000 €","30.000 €","60.000 €","100.000 €"], ok:2, exp:"SA: 60.000 €. SL: 3.000 €." },
+      { q:"Capital social mínimo en una SL:", op:["3.000 €","6.000 €","15.000 €","60.000 €"], ok:0, exp:"SL: 3.000 € (íntegramente desembolsado)." },
+      { q:"Desembolso mínimo inicial en una SA:", op:["100% del VN","25% del VN + 100% de la Prima","50% del VN","No hay mínimo"], ok:1, exp:"25% VN + 100% Prima de Emisión." },
+      { q:"Desembolso mínimo inicial en una SL:", op:["25% del VN","50% del VN","75% del VN","100% (totalmente desembolsado)"], ok:3, exp:"La SL exige desembolso íntegro desde el inicio." },
+      { q:"Los títulos de una SL se llaman:", op:["Acciones","Participaciones","Obligaciones","Bonos"], ok:1, exp:"SA=acciones (negociables). SL=participaciones (no negociables libremente)." },
+      { q:"La Prima de Emisión =", op:["VN - VE","VE - VN","VN + VR","VE + VN"], ok:1, exp:"Prima = VE - VN. Solo existe si VE > VN." },
+      { q:"Los gastos de constitución (notaría, registro, etc.) se contabilizan como:", op:["Gasto del ejercicio","Activo inmaterial","Menor valor de reservas","Menor valor del capital"], ok:2, exp:"Se registran como menores reservas (NRV 9ª PGC)." },
+      { q:"Cuenta (103) Socios por desembolsos no exigidos en el Balance:", op:["Figura en el Activo","Figura en Pasivo","Figura en PN minorando los fondos propios","No figura"], ok:2, exp:"Aparece en PN con signo negativo, restando del CS." },
+      { q:"Si en una SA el valor global de un negocio aportado > activo neto identificable, surge:", op:["Pérdida","Fondo de Comercio","Ingreso extraordinario","Prima de emisión"], ok:1, exp:"Cuenta (204) Fondo de Comercio." },
+      { q:"Plazo máximo para desembolsar aportaciones no dinerarias pendientes:", op:["1 año","3 años","5 años","10 años"], ok:2, exp:"Máximo 5 años desde la constitución (art. 80 LSC)." },
+      { q:"La cuenta (558) Socios desembolsos exigidos va en:", op:["PN (-)","Activo corriente","Pasivo corriente","PN (+)"], ok:1, exp:"Figura en el Activo Corriente (derecho de cobro)." },
+      { q:"Una SA debe inscribirse en:", op:["Registro Civil","Registro Mercantil","Notaría únicamente","Hacienda"], ok:1, exp:"Inscripción en Registro Mercantil → adquiere personalidad jurídica." }
+    ]
+  },
+  {
+    id: "t3", clase:"b3", titulo: "TEMA 3 · Ampliaciones de Capital Social",
+    preguntas: [
+      { q:"El Derecho de Suscripción Preferente (DSP) protege:", op:["A los nuevos accionistas","A los antiguos accionistas","A los acreedores","A los administradores"], ok:1, exp:"Protege al accionista antiguo frente a la dilución." },
+      { q:"Fórmula del DSP:", op:["DSP = N × (V+E) / (A+N)","DSP = N × (V-E) / (A+N)","DSP = A × (V-E) / N","DSP = V × N"], ok:1, exp:"DSP = N(V-E)/(A+N). V=valor teórico, E=euros que aporta el nuevo accionista." },
+      { q:"Valor teórico (V) =", op:["Capital Social / nº acciones","Patrimonio Neto / nº acciones","Cotización × nº acciones","Pasivo / nº acciones"], ok:1, exp:"V = PN / nº títulos." },
+      { q:"Una ampliación de capital 'liberada' se hace:", op:["Con aportaciones dinerarias","Con cargo a reservas","Aumentando el VN","Reduciendo el capital"], ok:1, exp:"Los accionistas no desembolsan; se usan reservas." },
+      { q:"En ampliación con cargo a Reserva Legal, SOLO se puede usar:", op:["El 100% de la RL","El exceso sobre el 10% del CS ampliado","La mitad","Nada"], ok:1, exp:"Solo el exceso sobre el 10% del nuevo CS (en SA)." },
+      { q:"Si VE = 120% y VN = 10€, la Prima de Emisión es:", op:["1 €","2 €","10 €","12 €"], ok:1, exp:"VE = 12 €. Prima = VE - VN = 2 €." },
+      { q:"Requisito previo para ampliar capital con aportaciones dinerarias en SA:", op:["Nada","Desembolso total de las acciones antiguas (salvo pendiente < 3% CS)","Autorización judicial","Aumentar primero las reservas"], ok:1, exp:"LSC exige que no quede más del 3% del CS pendiente de desembolso." },
+      { q:"Los DSP son:", op:["Intransferibles","Negociables","Solo para trabajadores","Obligatorios para todos"], ok:1, exp:"Cada acción antigua lleva 1 DSP negociable en mercado." },
+      { q:"Ampliación con compensación de créditos:", op:["Reduce el pasivo contra capital","Aumenta el pasivo","No afecta al PN","Genera una pérdida"], ok:0, exp:"La deuda se convierte en capital: baja pasivo, sube PN." },
+      { q:"Se exige que al menos qué % de los créditos a compensar sean líquidos, vencidos y exigibles:", op:["10%","25%","50%","100%"], ok:1, exp:"Al menos el 25%; el resto, vencimiento inferior a 5 años." },
+      { q:"Si un nuevo accionista compra 5 derechos a 0,576€ y paga 10€ por la acción, su coste total es:", op:["10 €","12,88 €","15,76 €","8,20 €"], ok:1, exp:"5 × 0,576 = 2,88 + 10 = 12,88 € (igual al valor teórico)." },
+      { q:"¿Quién aprueba una ampliación de capital?", op:["El Consejo de Administración","La Junta General","El Registro Mercantil","El auditor"], ok:1, exp:"Es una modificación estatutaria: Junta General." }
+    ]
+  },
+  {
+    id: "t4", clase:"b4", titulo: "TEMA 4 · Reducciones de Capital Social",
+    preguntas: [
+      { q:"Causa OBLIGATORIA de reducción de capital en SA:", op:["Exceso de reservas","Pérdidas que reducen el PN por debajo de 2/3 del CS durante más de un año","Cambio de domicilio","Fusión"], ok:1, exp:"Art. 327 LSC." },
+      { q:"Si PN < 1/2 CS:", op:["No hay problema","Hay 1 año para reponer el equilibrio","Obligación inmediata de reducir o disolver","Solo afecta al dividendo"], ok:2, exp:"Causa de disolución si no se resuelve inmediatamente." },
+      { q:"Modalidad de reducción sin salida de tesorería:", op:["Devolución de aportaciones","Condonación de dividendos pasivos","Saneamiento de pérdidas","Compra de inmuebles"], ok:2, exp:"El saneamiento solo reclasifica cuentas dentro del PN." },
+      { q:"¿Pueden oponerse los acreedores a una reducción por saneamiento de pérdidas?", op:["Sí, siempre","No","Solo con consentimiento del juez","Solo en SL"], ok:1, exp:"En saneamiento de pérdidas y dotación RL NO hay derecho de oposición." },
+      { q:"Tras reducir capital por saneamiento, la Reserva Legal NO debe exceder de:", op:["5% del CS'","10% del CS'","20% del CS'","30% del CS'"], ok:1, exp:"Máximo 10% del capital social tras la reducción." },
+      { q:"Las acciones propias adquiridas para posterior amortización se registran en:", op:["(108) Acciones propias en situaciones especiales","(109) Acciones propias para reducción de capital","(100) Capital","(113) Reservas voluntarias"], ok:1, exp:"Cuenta 109. Va en PN con signo negativo." },
+      { q:"En una 'operación acordeón':", op:["Se amplía y reduce capital simultáneamente","Se fusionan dos empresas","Solo se reduce capital","Se reparten dividendos"], ok:0, exp:"Reducción + ampliación simultáneas, típico en saneamiento." },
+      { q:"Autocartera en SA cotizada: máximo % del CS permitido:", op:["5%","10%","20%","50%"], ok:1, exp:"Cotizadas 10%, no cotizadas 20%." },
+      { q:"En acciones propias, los derechos políticos:", op:["Se duplican","Quedan en suspenso","Aumentan","Pasan a los acreedores"], ok:1, exp:"Se suspenden derechos políticos; los económicos se atribuyen al resto." },
+      { q:"La 'Reserva por capital amortizado' (cuenta 1142) sirve para:", op:["Repartir dividendos","Evitar oposición de acreedores en reducción con cargo a reservas","Ampliar capital","Pagar impuestos"], ok:1, exp:"Blindaje para acreedores cuando se amortiza capital con cargo a beneficios/reservas libres." },
+      { q:"Si una SA tiene PN = 40.000 € y CS = 100.000 €:", op:["Situación normal","Debe actuar en 1 año","Debe actuar INMEDIATAMENTE (PN < 1/2 CS)","No procede hacer nada"], ok:2, exp:"40 < 50 (1/2 del CS) → causa de disolución inmediata." },
+      { q:"Al reducir capital devolviendo aportaciones, la contrapartida más habitual es:", op:["(100) Capital a (113) Reservas","(100) Capital a (57) Tesorería","(100) Capital a (121)","(100) Capital a (204) FdoComercio"], ok:1, exp:"Disminuye capital y disminuye tesorería (o activo entregado)." }
+    ]
+  },
+  {
+    id: "t5", clase:"b5", titulo: "TEMA 5 · Pasivos Financieros",
+    preguntas: [
+      { q:"Un pasivo financiero es:", op:["Un activo de la empresa","Una obligación contractual de entregar efectivo u otro activo","Un instrumento de patrimonio","Una cuenta de gasto"], ok:1, exp:"Da derecho a recibir en otra empresa y obligación en la nuestra." },
+      { q:"Categoría habitual de valoración para préstamos bancarios:", op:["Valor razonable con cambios en PyG","Coste amortizado","Valor razonable con cambios en PN","Valor nominal siempre"], ok:1, exp:"Categoría 1: Pasivos a coste amortizado." },
+      { q:"Valoración INICIAL de un pasivo a coste amortizado:", op:["VR recibido + gastos de transacción","VR recibido - costes de transacción","Valor nominal","Valor de reembolso"], ok:1, exp:"VR de la contraprestación recibida menos costes directamente atribuibles." },
+      { q:"El tipo de interés efectivo es:", op:["El tipo contractual (nominal)","El tipo que iguala flujos de entrada con los de salida","El interés del mercado","El Euribor"], ok:1, exp:"TIE iguala el valor inicial con los flujos futuros descontados." },
+      { q:"Interés explícito de un bono =", op:["VN × tipo de interés contractual","VR - VE","VE - VN","Gastos de emisión"], ok:0, exp:"El cupón que se paga periódicamente." },
+      { q:"Interés implícito =", op:["El cupón","La diferencia entre VR y el valor inicial","El IVA","El descuento comercial"], ok:1, exp:"Devengo sistemático de la diferencia VR - VE." },
+      { q:"Coste amortizado = ", op:["Importe inicial - reembolsos ± intereses implícitos","Valor nominal siempre","Valor de mercado","VR + gastos"], ok:0, exp:"Fórmula básica del coste amortizado." },
+      { q:"Los pasivos mantenidos para negociar se valoran:", op:["A coste amortizado","A valor razonable con cambios en PyG","A coste histórico","A valor nominal"], ok:1, exp:"Categoría 2: VR con cambios en PyG." },
+      { q:"En un empréstito emitido a la par con VR > VN, el interés implícito se devenga:", op:["Todo en el primer año","De una vez al vencimiento","Sistemáticamente con el método del tipo de interés efectivo","No se devenga"], ok:2, exp:"Devengo periodificado con TIE." },
+      { q:"La cuenta (661) Intereses de obligaciones y bonos es:", op:["Ingreso","Gasto financiero","Activo","Pasivo"], ok:1, exp:"Refleja el coste financiero del empréstito." },
+      { q:"Los gastos de emisión en un pasivo a coste amortizado:", op:["Van a PyG directamente","Minoran el valor inicial del pasivo y se devengan con el TIE","Aumentan el valor del pasivo","Se activan como inmovilizado"], ok:1, exp:"Restan del valor inicial y se imputan a PyG vía TIE." },
+      { q:"Si un bono VN=1.000€ se emite al 90% con VR 110%, el tipo efectivo será:", op:["Inferior al contractual","Superior al contractual","Igual al contractual","Cero"], ok:1, exp:"Entro 900, salgo 1.100 + cupones → TIE > tipo contractual." }
+    ]
+  },
+  {
+    id: "t6", clase:"b6", titulo: "TEMA 6 · Activos Financieros",
+    preguntas: [
+      { q:"Un activo financiero puede ser:", op:["Dinero, instrumentos de patrimonio de otra empresa o derechos contractuales de cobro","Solo acciones","Solo efectivo","Existencias"], ok:0, exp:"Definición amplia: NRV 9ª PGC." },
+      { q:"Inversiones financieras mantenidas para NEGOCIAR se valoran:", op:["A coste amortizado","A valor razonable con cambios en PyG","A coste","A valor nominal"], ok:1, exp:"Categoría 1." },
+      { q:"Un préstamo concedido (crédito no comercial) se valora:", op:["A valor razonable","A coste amortizado","A coste","A valor nominal"], ok:1, exp:"Categoría 2: coste amortizado." },
+      { q:"Inversiones en empresas del grupo se valoran:", op:["A coste amortizado","A coste","A valor razonable con cambios en PN","A valor nominal"], ok:1, exp:"Categoría 3: al coste (NRV 9ª)." },
+      { q:"Los gastos de transacción en un activo 'mantenido para negociar':", op:["Se suman al valor inicial","Se llevan a PyG del ejercicio","Se capitalizan","Se restan del valor inicial"], ok:1, exp:"En cat.1 los gastos van directamente a PyG." },
+      { q:"En un activo a coste amortizado, los gastos de transacción:", op:["Se llevan a PyG","Forman parte del valor inicial","Son ingreso","No existen"], ok:1, exp:"En cat.2 se suman al valor inicial." },
+      { q:"Pérdida por deterioro de un crédito =", op:["Valor en libros - valor recuperable","Valor nominal - valor en libros","Cero siempre","VR + costes"], ok:0, exp:"Comparación VL vs valor actual flujos futuros estimados." },
+      { q:"Deterioro de instrumentos de patrimonio a coste (empresas grupo):", op:["No existe","VL vs patrimonio neto de la participada ± plusvalías tácitas","Siempre se provisiona","VL vs cotización"], ok:1, exp:"Se toma como referencia PN corregido por plusvalías tácitas." },
+      { q:"Dividendos devengados y no vencidos en el momento de la compra de acciones:", op:["Se suman al coste","Minoran el coste de la inversión","Son ingreso financiero","No se contabilizan"], ok:1, exp:"Se registran aparte como derecho de cobro, minorando el coste de la acción." },
+      { q:"En la enajenación de un activo clasificado como 'valor razonable con cambios en PN', el resultado acumulado en PN:", op:["Se pierde","Se transfiere a PyG","Se queda en PN","Se reparte como dividendo"], ok:1, exp:"Al dar de baja, el ajuste acumulado en PN pasa a PyG." },
+      { q:"Retención a cuenta del IRPF sobre intereses cobrados por la empresa:", op:["15%","19%","21%","25%"], ok:1, exp:"Retención 19% (cuenta 473 HP retenciones)." },
+      { q:"Un bono adquirido con intención de mantener hasta vencimiento se clasifica como:", op:["Mantenido para negociar","A coste amortizado","A coste","A valor razonable con cambios en PN"], ok:1, exp:"Categoría 2 si supera el test SPPI y se mantiene hasta vencimiento." }
+    ]
+  }
+];
+
+const respuestas = {};
+const tests = document.getElementById('tests');
+
+bloques.forEach((b, bi) => {
+  let html = `<div class="bloque ${b.clase}" id="${b.id}"><h2>${b.titulo}</h2>`;
+  b.preguntas.forEach((p, pi) => {
+    html += `<div class="pregunta" id="${b.id}_p${pi}">`;
+    html += `<p class="enunciado">${pi+1}. ${p.q}</p><ul class="opciones">`;
+    p.op.forEach((o, j) => {
+      const l = String.fromCharCode(97+j);
+      html += `<li onclick="marcar('${b.id}',${pi},${j},this)"><span class="letra">${l})</span> ${o}</li>`;
+    });
+    html += `</ul>`;
+    html += `<button class="ver" onclick="verSol('${b.id}_p${pi}')">Ver solución</button>`;
+    html += `<div class="solucion" id="sol_${b.id}_p${pi}"><strong>✔ Correcta: ${String.fromCharCode(97+p.ok)})</strong> — ${p.exp}</div>`;
+    html += `</div>`;
+  });
+  html += `<div class="controles-bloque">`;
+  html += `<button class="corregir" onclick="corregirBloque(${bi})">Corregir bloque</button>`;
+  html += `<button class="reset" onclick="reiniciarBloque(${bi})">Reiniciar bloque</button>`;
+  html += `</div>`;
+  html += `<div class="resultado-bloque" id="res_${b.id}"></div>`;
+  html += `</div>`;
+  tests.innerHTML += html;
+});
+
+function marcar(bid, pi, j, el) {
+  respuestas[`${bid}_${pi}`] = j;
+  const lis = document.querySelectorAll(`#${bid}_p${pi} .opciones li`);
+  lis.forEach(li => li.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function verSol(id) {
+  document.getElementById('sol_'+id).classList.toggle('visible');
+}
+
+function corregirBloque(bi) {
+  const b = bloques[bi];
+  let aciertos = 0;
+  b.preguntas.forEach((p, pi) => {
+    const lis = document.querySelectorAll(`#${b.id}_p${pi} .opciones li`);
+    lis.forEach(li => li.classList.remove('correcta','incorrecta','selected'));
+    lis[p.ok].classList.add('correcta');
+    const r = respuestas[`${b.id}_${pi}`];
+    if (r !== undefined && r !== p.ok) lis[r].classList.add('incorrecta');
+    if (r === p.ok) aciertos++;
+    document.getElementById(`sol_${b.id}_p${pi}`).classList.add('visible');
+  });
+  const res = document.getElementById(`res_${b.id}`);
+  const pct = Math.round(aciertos/b.preguntas.length*100);
+  let icono = pct>=80?'🏆':pct>=60?'👍':pct>=40?'📖':'⚠️';
+  res.textContent = `${icono} ${aciertos}/${b.preguntas.length} aciertos (${pct}%)`;
+  res.classList.add('visible');
+}
+
+function corregirTodo() {
+  let total = 0, aciertos = 0;
+  bloques.forEach((b, bi) => {
+    corregirBloque(bi);
+    total += b.preguntas.length;
+    b.preguntas.forEach((p, pi) => {
+      if (respuestas[`${b.id}_${pi}`] === p.ok) aciertos++;
+    });
+  });
+  const pct = Math.round(aciertos/total*100);
+  const rt = document.getElementById('resultadoTotal');
+  let icono = pct>=80?'🏆':pct>=60?'👍':pct>=40?'📖':'⚠️';
+  rt.textContent = `${icono} TOTAL: ${aciertos}/${total} (${pct}%)`;
+  rt.classList.add('visible');
+}
+
+function mostrarTodas() {
+  document.querySelectorAll('.solucion').forEach(s => s.classList.add('visible'));
+}
+
+function reiniciar() {
+  Object.keys(respuestas).forEach(k => delete respuestas[k]);
+  document.querySelectorAll('.opciones li').forEach(li => li.classList.remove('correcta','incorrecta','selected'));
+  document.querySelectorAll('.solucion').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.resultado-bloque').forEach(r => r.classList.remove('visible'));
+  document.getElementById('resultadoTotal').classList.remove('visible');
+}
+
+function reiniciarBloque(bi) {
+  const b = bloques[bi];
+  b.preguntas.forEach((p, pi) => {
+    delete respuestas[`${b.id}_${pi}`];
+    const lis = document.querySelectorAll(`#${b.id}_p${pi} .opciones li`);
+    lis.forEach(li => li.classList.remove('correcta','incorrecta','selected'));
+    document.getElementById(`sol_${b.id}_p${pi}`).classList.remove('visible');
+  });
+  document.getElementById(`res_${b.id}`).classList.remove('visible');
+}
+</script>
+</body>
+</html>
